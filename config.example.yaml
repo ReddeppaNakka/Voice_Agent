@@ -1,0 +1,66 @@
+# NOVA configuration — copy to config.yaml (git-ignored) and edit what you need.
+# Every key is optional; see docs/configuration.md. LOCAL sections work offline.
+
+mode: general            # general | developer | study | job | meeting | productivity | computer | vision
+
+llm:                     # LOCAL — Ollama
+  provider: ollama
+  model: mistral         # llama3, qwen2.5, gemma2, phi3 ...
+  vision_model: llava
+  embedding_model: nomic-embed-text
+  host: http://localhost:11434
+  temperature: 0.4
+  context_token_budget: 3000
+
+whisper:                 # LOCAL — speech recognition
+  engine: openai         # openai | faster | mock
+  model: base            # tiny | base | small | medium | large
+  language: auto         # auto | en | te | hi | ta ...
+  device: auto
+
+tts:                     # LOCAL — text to speech
+  engine: piper          # piper | pyttsx3 | sapi | mock | none  (gtts = ONLINE, opt-in only)
+  voice: en_US-lessac-medium
+  sentence_streaming: true
+
+vad:
+  enabled: true
+  threshold: 0.01
+  silence_timeout: 1.2
+  max_recording_seconds: 30
+  min_speech_duration: 0.3
+
+wake_word:
+  enabled: false
+  words: [hey nova, nova]
+  passive_mode: true
+
+memory:
+  enabled: true
+  embedding_provider: hash   # hash (no model) | ollama | sentence-transformers
+
+rag:
+  enabled: true
+  chunk_size: 800
+  top_k: 4
+  extra_document_dirs: []    # e.g. ["C:/Users/you/Documents"]
+
+security:
+  confirm_from_risk: HIGH    # LOW | MEDIUM | HIGH | CRITICAL — ask before actions at/above this level
+  shell_allowlist: [git, python, pip, pytest, ls, dir, echo, node, npm, ollama]
+
+online:                    # OPTIONAL ONLINE — everything here is off unless enabled
+  enabled: false
+  default_location: ""
+
+personality:
+  name: Nova
+  user_name: ""
+  style: intelligent, calm, concise, confident, friendly, slightly witty
+
+ui:
+  theme: dark
+
+logging:
+  level: INFO
+  store_audio: false

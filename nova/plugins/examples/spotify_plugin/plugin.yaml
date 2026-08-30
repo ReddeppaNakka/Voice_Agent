@@ -1,0 +1,16 @@
+name: spotify_plugin
+version: 1.0.0
+description: Control music playback (Spotify or any player) through the OS media keys. No network, no credentials.
+author: NOVA team
+permissions:
+  - input
+risk_level: MEDIUM
+requires_online: false
+config_schema:
+  type: object
+  properties:
+    key_delay_ms:
+      type: integer
+      description: Pause between repeated key presses (e.g. skipping several tracks).
+      default: 150
+enabled: true

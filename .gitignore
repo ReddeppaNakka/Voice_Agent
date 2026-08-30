@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+config.yaml
+
+# Private local data (NOVA keeps everything here)
+data/
+transcripts/
+plugins/*
+!plugins/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+
+# Audio / model artefacts
+*.wav
+*.mp3
+!legacy/sample_input.wav
+!legacy/sample_response.mp3
+*.onnx
+models/

@@ -1,0 +1,19 @@
+name: hello_plugin
+version: 1.0.0
+description: Greets the user. The smallest possible NOVA plugin, showing config_schema.
+author: NOVA team
+permissions: []
+risk_level: LOW
+requires_online: false
+config_schema:
+  type: object
+  properties:
+    greeting:
+      type: string
+      description: Word used to greet people.
+      default: Hello
+    excited:
+      type: boolean
+      description: Append an exclamation mark.
+      default: false
+enabled: true
